@@ -1,0 +1,20 @@
+MongoDB Aggregation Queries
+
+1.  Total amount spent by each customer: db.orders.aggregate([ {
+    $group: {  _id: "$customerId”, totalAmount: { $sum: "$amount” } }
+    }])
+
+2.  Retrieve order details with customer info: db.orders.aggregate([ {
+    $lookup: { from: “customers”, localField: “customerId”,
+    foreignField: “_id”, as: “customerDetails” } }])
+
+3.  Orders with amount > 500: db.orders.aggregate([ { $match: { amount:
+    { $gt: 500 } } }])
+
+4.  Average order amount per customer: db.orders.aggregate([ {
+    $group: {  _id: "$customerId”, avgAmount: { $avg: "$amount” } } }])
+
+5.  Orders with customer details only when customer exists:
+    db.orders.aggregate([ { $lookup: { from: “customers”, localField:
+    “customerId”, foreignField: “_id”, as: “customerDetails” } }, {
+    $match: { customerDetails: { $ne: [] } } }])
